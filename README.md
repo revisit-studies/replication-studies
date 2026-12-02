@@ -23,9 +23,8 @@ These replications accompany the paper [*ReVISit 2: A Full Experiment Life Cycle
 
 ## Running locally
 
-```
-yarn install
-yarn serve
-```
+To run the studies locally, you will need to install node on your computer.
 
-Then open [http://localhost:8080](http://localhost:8080).
+* Run `yarn install`. If you don't have yarn installed, run `npm i -g yarn`.
+* To run locally, run `yarn serve`.
+* Go to [http://localhost:8080](http://localhost:8080) to view it in your browser. The page will reload when you make changes.
