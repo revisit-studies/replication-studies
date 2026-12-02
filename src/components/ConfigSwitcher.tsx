@@ -473,18 +473,21 @@ export function ConfigSwitcher({
 
               {jndReplications.length > 0 && (
                 <Tabs.Panel value="jnd">
+                  <Text c="dimmed" mt="sm">These studies replicate Harrison et al.&apos;s just-noticeable-difference (JND) experiments on how people perceive correlation in charts, extended to new chart types and negative correlations.</Text>
                   <StudyCards configNames={jndReplications} studyConfigs={studyConfigs} modesByConfig={modesByConfig} />
                 </Tabs.Panel>
               )}
 
               {searchReplications.length > 0 && (
                 <Tabs.Panel value="search">
+                  <Text c="dimmed" mt="sm">These studies replicate Feng et al.&apos;s experiments on how adding search to an interactive visualization changes how people explore it.</Text>
                   <StudyCards configNames={searchReplications} studyConfigs={studyConfigs} modesByConfig={modesByConfig} />
                 </Tabs.Panel>
               )}
 
               {patternReplications.length > 0 && (
                 <Tabs.Panel value="pattern">
+                  <Text c="dimmed" mt="sm">This study replicates He et al.&apos;s design study of black-and-white textures in bar charts, pie charts, and maps.</Text>
                   <StudyCards configNames={patternReplications} studyConfigs={studyConfigs} modesByConfig={modesByConfig} />
                 </Tabs.Panel>
               )}
