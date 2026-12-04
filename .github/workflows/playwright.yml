@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - project: chromium
-            os: ubuntu-24.04
+            os: ubuntu-latest
             cache_dir: /home/runner/.cache/ms-playwright
             workers: 3
 
@@ -29,7 +29,7 @@ jobs:
           #   cache_dir: ~/.cache/ms-playwright
 
           - project: webkit
-            os: macos-14
+            os: macos-latest
             cache_dir: /Users/runner/Library/Caches/ms-playwright
             workers: 2
     steps:
@@ -45,10 +45,26 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
         run: yarn install --immutable
 
+      - name: Discover Playwright tests
+        id: discover-tests
+        shell: bash
+        run: |
+          yarn --silent playwright test --project=${{ matrix.project }} --list --reporter=json --pass-with-no-tests > "$RUNNER_TEMP/playwright-tests.json"
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/playwright-tests.json`, 'utf8'));
+          const hasTests = (suites) => suites.some((suite) => suite.specs.length > 0 || hasTests(suite.suites || []));
+          const available = hasTests(report.suites);
+          appendFileSync(process.env.GITHUB_OUTPUT, `has-tests=${available}\n`);
+          if (!available) console.log('No Playwright tests found; skipping browser installation and execution.');
+          NODE
+
       - name: Write out playwright version
+        if: steps.discover-tests.outputs.has-tests == 'true'
         run: yarn --silent playwright --version > .playwright-version
 
       - name: ⚡️ Cache playwright binaries
+        if: steps.discover-tests.outputs.has-tests == 'true'
         uses: actions/cache@v4
         id: playwright-cache
         with:
@@ -56,12 +72,15 @@ jobs:
           key: ${{ runner.os }}-${{ matrix.project }}-pw-${{ hashFiles('**/.playwright-version') }}
 
       - name: Install Playwright Chromium
-        if: steps.playwright-cache.outputs.cache-hit != 'true' && matrix.project == 'chromium'
+        if: steps.discover-tests.outputs.has-tests == 'true' && steps.playwright-cache.outputs.cache-hit != 'true' && matrix.project == 'chromium'
+        timeout-minutes: 10
         run: yarn playwright install --with-deps --only-shell chromium
 
       - name: Install Playwright WebKit
-        if: steps.playwright-cache.outputs.cache-hit != 'true' && matrix.project == 'webkit'
+        if: steps.discover-tests.outputs.has-tests == 'true' && steps.playwright-cache.outputs.cache-hit != 'true' && matrix.project == 'webkit'
+        timeout-minutes: 10
         run: yarn playwright install webkit
 
       - name: Run Playwright tests
+        if: steps.discover-tests.outputs.has-tests == 'true'
         run: yarn test --project=${{ matrix.project }} --pass-with-no-tests
