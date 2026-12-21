@@ -175,7 +175,9 @@ jobs:
                 const version = previousPkg.dependencies?.[dep];
                 if (!version) throw new Error('Missing replication dep in pre-sync package.json: ' + dep);
                 console.log('Restoring replication dep:', dep);
-                pkg.dependencies[dep] = version;
+                // Reuse upstream d3's locked selector. Adding ^3.0.0 resolves a second
+                // version with Yarn while npm keeps the existing transitive dependency.
+                pkg.dependencies[dep] = dep === 'd3-axis' && version === '^3.0.0' ? '3' : version;
               }
             });
             requiredDevDeps.forEach((dep) => {
