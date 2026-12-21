@@ -17,7 +17,7 @@ beforeAll(async () => {
 });
 
 test('registers the feedback study in the global Snippets list', () => {
-  const global = parseGlobalConfig(readConfig('global.json'));
+  const global = parseGlobalConfig(readFileSync('src/parser/tests/demo-global.json', 'utf8'));
   expect(global.configsList).toContain('demo-answer-feedback');
   expect(global.configs['demo-answer-feedback']).toEqual({
     tab: 'Snippets', group: 'Responses and Feedback', path: 'demo-answer-feedback/config.json',
