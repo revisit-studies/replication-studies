@@ -61,13 +61,16 @@
   },
   "tabs": [
     {
-      "label": "JND replications"
+      "label": "JND replications",
+      "description": "These studies replicate Harrison et al.'s just-noticeable-difference (JND) experiments on how people perceive correlation in charts, extended to new chart types and negative correlations."
     },
     {
-      "label": "Search replications"
+      "label": "Search replications",
+      "description": "These studies replicate Feng et al.'s experiments on how adding search to an interactive visualization changes how people explore it."
     },
     {
-      "label": "Pattern replications"
+      "label": "Pattern replications",
+      "description": "This study replicates He et al.'s design study of black-and-white textures in bar charts, pie charts, and maps."
     }
   ]
 }
