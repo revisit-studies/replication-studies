@@ -1,0 +1,1 @@
+import{t as e}from"./Text-DC25Qc3B.js";import{t}from"./jsx-runtime-BB9-612F.js";var n=t();function r({parameters:t}){return(0,n.jsx)(e,{children:t&&t.n!==void 0?t.n:`There was a problem`})}export{r as default};

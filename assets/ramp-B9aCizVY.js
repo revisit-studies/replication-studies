@@ -1,0 +1,1 @@
+import{r as e}from"./string-6Z3wlNKv.js";var t=t=>e(t[t.length-1]);export{t};

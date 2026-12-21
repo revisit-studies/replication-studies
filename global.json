@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.1.0/src/parser/GlobalConfigSchema.json",
+  "configsList": [
+    "pattern-design-study",
+    "bubblechart-study",
+    "255chart-study",
+    "ScatterJND-study",
+    "ParallelJND-study",
+    "HexbinJND-study",
+    "HeatmapJND-study",
+    "ScatterJNDNegative-study",
+    "ParallelJNDNegative-study",
+    "HexbinJNDNegative-study",
+    "HeatmapJNDNegative-study"
+  ],
+  "configs": {
+    "pattern-design-study": {
+      "path": "pattern-design-study/config.json",
+      "tab": "Pattern replications"
+    },
+    "bubblechart-study": {
+      "path": "bubblechart-study/config.json",
+      "tab": "Search replications"
+    },
+    "255chart-study": {
+      "path": "255chart-study/config.json",
+      "tab": "Search replications"
+    },
+    "ScatterJND-study": {
+      "path": "ScatterJND-study/config.json",
+      "tab": "JND replications"
+    },
+    "ParallelJND-study": {
+      "path": "ParallelJND-study/config.json",
+      "tab": "JND replications"
+    },
+    "HexbinJND-study": {
+      "path": "HexbinJND-study/config.json",
+      "tab": "JND replications"
+    },
+    "HeatmapJND-study": {
+      "path": "HeatmapJND-study/config.json",
+      "tab": "JND replications"
+    },
+    "ScatterJNDNegative-study": {
+      "path": "ScatterJNDNegative-study/config.json",
+      "tab": "JND replications"
+    },
+    "ParallelJNDNegative-study": {
+      "path": "ParallelJNDNegative-study/config.json",
+      "tab": "JND replications"
+    },
+    "HexbinJNDNegative-study": {
+      "path": "HexbinJNDNegative-study/config.json",
+      "tab": "JND replications"
+    },
+    "HeatmapJNDNegative-study": {
+      "path": "HeatmapJNDNegative-study/config.json",
+      "tab": "JND replications"
+    }
+  },
+  "tabs": [
+    {
+      "label": "JND replications",
+      "description": "These studies replicate Harrison et al.'s just-noticeable-difference (JND) experiments on how people perceive correlation in charts, extended to new chart types and negative correlations."
+    },
+    {
+      "label": "Search replications",
+      "description": "These studies replicate Feng et al.'s experiments on how adding search to an interactive visualization changes how people explore it."
+    },
+    {
+      "label": "Pattern replications",
+      "description": "This study replicates He et al.'s design study of black-and-white textures in bar charts, pie charts, and maps."
+    }
+  ]
+}

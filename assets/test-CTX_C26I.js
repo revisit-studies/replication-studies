@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BB9-612F.js";var t=e();function n(){return(0,t.jsx)(`div`,{children:`test react file`})}export{n as default};

@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./use-isomorphic-effect-2eF_Wknq.js";import{t as r}from"./react-D2YmWxFb.js";var i=e(r(),1);function a(e){let[r,a]=(0,i.useState)(`mantine-${(0,i.useId)().replace(/:/g,``)}`),o=(0,i.useRef)(!1);return n(()=>{o.current||(o.current=!0,a(t()))},[]),typeof e==`string`?e:r}export{a as t};
