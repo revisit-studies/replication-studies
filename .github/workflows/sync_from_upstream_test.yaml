@@ -71,6 +71,7 @@ jobs:
             .github/workflows/sync_from_upstream.yaml \
             .github/workflows/sync_from_upstream_test.yaml \
             .github/workflows/playwright.yml \
+            playwright.config.ts \
             public/jnd-data \
             scripts/reconcile-replication-tests.mjs \
             src/public/bubblechart-study \
