@@ -30,7 +30,8 @@
     "experimentRevised": {
       "type": "react-component",
       "path": "jnd-replication/vistaJND/src/components/vis/JNDHexbin.tsx",
-      "nextButtonLocation": "sidebar",
+      "hideNextButton": true,
+      "nextOnEnter": false,
       "response": [
         {
           "id": "participantSelections",

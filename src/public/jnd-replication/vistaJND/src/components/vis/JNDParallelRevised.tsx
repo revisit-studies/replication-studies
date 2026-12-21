@@ -13,7 +13,7 @@
 import { Center, Stack, Text } from '@mantine/core';
 import { StimulusParams } from '../../../../../../store/types';
 import ParallelCoordinatesWrapper from './ParallelCoordinatesWrapper';
-import { useNextStep } from '../../../../../../store/hooks/useNextStep';
+import { useJndSelection } from './useJndSelection';
 
 /**
  * Displays user's experiemnt. (This includes 2 parallel plots).
@@ -30,19 +30,7 @@ export default function JND({ setAnswer, parameters } : StimulusParams<{r1: numb
   const {
     r1, r2, shouldNegate, r1Left, above, r1DatasetName, r2DatasetName, correlationDirection,
   } = parameters;
-  const { goToNextStep } = useNextStep();
-
-  const onClick = (n: number) => {
-    // setCounter(counter + 1);
-    setAnswer({
-      status: true,
-      answers: { participantSelections: above ? n === 2 : n === 1 },
-    });
-
-    setTimeout(() => {
-      goToNextStep();
-    }, 0);
-  };
+  const onClick = useJndSelection(setAnswer, above);
 
   return (
     <Stack style={{ width: '100%', height: '100%' }}>
